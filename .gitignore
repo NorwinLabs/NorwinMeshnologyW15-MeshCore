@@ -1,0 +1,9 @@
+# Local working copies and tools (not part of this repo)
+/MeshCore/
+/ref/
+/.pio-venv/
+/build_*.log
+
+# Build output from scripts/build.sh
+/.build/
+/dist/
