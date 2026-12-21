@@ -63,10 +63,13 @@ jobs:
 
           | Role | Image |
           |---|---|
-          | Companion (Bluetooth) | meshnology_w15_companion_radio_ble |
+          | Companion (Bluetooth, optional WiFi) | meshnology_w15_companion_radio_ble |
           | Companion (USB) | meshnology_w15_companion_radio_usb |
+          | Companion (WiFi only) | meshnology_w15_companion_radio_wifi |
           | Repeater | meshnology_w15_repeater |
           | Room server | meshnology_w15_room_server |
+
+          WiFi is off until you set a network on the device: see "WiFi setup" in the README.
 
           SHA-256 checksums are in SHA256SUMS.txt.
           EOF

@@ -12,8 +12,9 @@ Every release has two files for each role:
 
 | Role | Use it for |
 |---|---|
-| `meshnology_w15_companion_radio_ble` | Phone companion over Bluetooth (MeshCore app) |
+| `meshnology_w15_companion_radio_ble` | Phone companion over Bluetooth, with optional WiFi |
 | `meshnology_w15_companion_radio_usb` | Companion over USB serial (desktop / web client) |
+| `meshnology_w15_companion_radio_wifi` | Companion over WiFi only (no Bluetooth) |
 | `meshnology_w15_repeater` | Stand-alone repeater |
 | `meshnology_w15_room_server` | Room server (shared message board) |
 
@@ -92,9 +93,61 @@ when you only want to update.
 - **Companion (BLE):** pair from the MeshCore app. The pairing PIN is shown on
   the OLED.
 - **Companion (USB):** connect from a MeshCore client over USB serial.
+- **Companion (WiFi):** set your network first, see [WiFi setup](#wifi-setup).
 - **Repeater / room server:** configure over USB serial (115200 baud) or
   remotely from the MeshCore app. Set the radio region and frequency before
   deploying.
+
+## WiFi setup
+
+The Bluetooth and WiFi companion images can both connect to your WiFi network,
+so a MeshCore client can reach the W15 over TCP port **5000**. No network is
+built into the firmware: you set it on the device, and WiFi stays off until you
+do. The W15 supports 2.4 GHz networks only. Make sure its WiFi antenna is
+connected.
+
+1. Connect the W15 over USB and open a serial terminal at 115200 baud that
+   sends a carriage return (CR or CR+LF) when you press Enter. For example:
+
+   ```powershell
+   pio device monitor --port COM5 --baud 115200
+   ```
+
+2. Press **RST**. Once the screen comes on, and within about 8 seconds, hold
+   **BOOT** for a second or two, then release it. The terminal shows
+   `CLI Rescue`. Don't hold BOOT while pressing RST, as that starts download
+   mode.
+3. Enter these one line at a time:
+
+   ```text
+   set wifi.ssid YourNetworkName
+   set wifi.pwd YourPassword
+   reboot
+   ```
+
+4. After the restart, the home screen shows the W15's IP address. `0.0.0.0`
+   means it isn't connected.
+5. In your MeshCore client, add a WiFi / TCP connection to that address, port
+   `5000`.
+
+If the Bluetooth image is already paired and your client can run commands on
+the companion, you can send the same commands from there.
+
+| Command | What it does |
+|---|---|
+| `get wifi.status` / `get wifi.ip` | Show the connection state / address |
+| `set wifi.enabled 0` (or `1`) | Turn WiFi off or on |
+| `set wifi.clear` | Forget the network |
+
+Changes take effect after `reboot`. Settings survive an app-only update but are
+lost if you erase the flash.
+
+**Security:** the WiFi connection has no password or encryption of its own.
+Anyone on the same network can connect to port 5000, control the radio and read
+the saved WiFi password. Use it only on a network you trust, and never forward
+port 5000 to the internet.
+
+WiFi keeps the W15 awake and uses more battery than Bluetooth alone.
 
 ## Troubleshooting
 
@@ -127,7 +180,7 @@ To build locally you need Python and PlatformIO, with `pio` on your PATH:
 
 ```bash
 pip install platformio
-bash scripts/build.sh                      # all four roles
+bash scripts/build.sh                      # all five roles
 bash scripts/build.sh repeater room_server # just these roles
 ```
 

@@ -5,7 +5,7 @@
 # and variant from variant/, builds each role and collects the images in dist/.
 #
 # Usage: scripts/build.sh [env-suffix ...]
-#   default roles: companion_radio_ble companion_radio_usb repeater room_server
+#   default roles: companion_radio_ble companion_radio_usb companion_radio_wifi repeater room_server
 # Needs: git, python with platformio (pio) on PATH.
 set -euo pipefail
 
@@ -15,7 +15,7 @@ DIST="${DIST_DIR:-$ROOT/dist}"
 REF="$(tr -d '[:space:]' < "$ROOT/meshcore.ref")"
 ROLES=("$@")
 if [ ${#ROLES[@]} -eq 0 ]; then
-  ROLES=(companion_radio_ble companion_radio_usb repeater room_server)
+  ROLES=(companion_radio_ble companion_radio_usb companion_radio_wifi repeater room_server)
 fi
 
 SRC="$WORK/MeshCore"
