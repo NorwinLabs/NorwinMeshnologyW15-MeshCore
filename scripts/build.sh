@@ -20,7 +20,10 @@ fi
 
 SRC="$WORK/MeshCore"
 if [ ! -d "$SRC/.git" ]; then
-  git clone --quiet https://github.com/meshcore-dev/MeshCore.git "$SRC"
+  # Not "git clone": CI restores cached libraries into $SRC/.pio first, and
+  # clone refuses a directory that isn't empty.
+  git init --quiet "$SRC"
+  git -C "$SRC" remote add origin https://github.com/meshcore-dev/MeshCore.git
 fi
 git -C "$SRC" fetch --quiet origin "$REF" || true
 git -C "$SRC" checkout --quiet --force "$REF"
